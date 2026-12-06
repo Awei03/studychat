@@ -2,12 +2,14 @@
 import { model } from '../utils/openAI'
 import Logo from './Logo.astro'
 import Themetoggle from './Themetoggle.astro'
+import InstallApp from './InstallApp'
 ---
 
 <header>
   <div class="fb items-center">
     <Logo />
     <Themetoggle />
+    <InstallApp client:load />
   </div>
   <div class="fi mt-2">
     <span class="gpt-title">StudyChat</span>
@@ -15,3 +17,23 @@ import Themetoggle from './Themetoggle.astro'
   </div>
   <p mt-1 op-60>面向大学生的 AI 学习助手 · 基于 OpenAI API（{model}）</p>
 </header>
+
+<style>
+  :global(.app-install-button) {
+    border: 1px solid #777;
+    border-radius: 9999px;
+    padding: 0.45rem 0.85rem;
+    margin-left: 0.75rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.875rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  :global(.app-install-button:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+</style>
