@@ -1,12 +1,12 @@
-import { createSignal, onCleanup, onMount, Show } from 'solid-js'
+import { Show, createSignal, onCleanup, onMount } from 'solid-js'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed', platform: string }>
 }
 
 /** Android/Chromium install affordance for the existing PWA. */
-export default function InstallApp() {
+const InstallApp = () => {
   const [installPrompt, setInstallPrompt] = createSignal<BeforeInstallPromptEvent>()
   const [installed, setInstalled] = createSignal(false)
 
@@ -53,3 +53,5 @@ export default function InstallApp() {
     </Show>
   )
 }
+
+export default InstallApp
