@@ -18,7 +18,7 @@ import InstallApp from './InstallApp'
     position: relative;
   }
 
-  .app-install-button {
+  :global(.app-install-button) {
     border: 1px solid #777;
     border-radius: 9999px;
     padding: 0.45rem 0.85rem;
@@ -30,7 +30,7 @@ import InstallApp from './InstallApp'
     cursor: pointer;
   }
 
-  .app-install-button:focus-visible {
+  :global(.app-install-button:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
