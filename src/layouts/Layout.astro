@@ -25,7 +25,7 @@ const { title } = Astro.props;
     <title>{title}</title>
     <meta name="description" content="面向学习场景的 AI 学习助手">
     { import.meta.env.HEAD_SCRIPTS && <Fragment set:html={import.meta.env.HEAD_SCRIPTS } /> }
-    { pwaInfo && <Fragment set:html={pwaInfo.registerSW.scriptTag} /> }
+    { import.meta.env.PROD && pwaInfo && <Fragment set:html={pwaInfo.registerSW.scriptTag} /> }
   </head>
   <body>
     <slot />

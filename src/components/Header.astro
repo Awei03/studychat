@@ -1,27 +1,29 @@
 ---
+import { model } from '../utils/openAI'
+import Logo from './Logo.astro'
+import Themetoggle from './Themetoggle.astro'
 import InstallApp from './InstallApp'
 ---
-<header class="flex justify-between items-center w-full text-center">
-  <div class="flex-1">
-    <a href="/" class="text-2xl font-bold hover:no-underline">StudyChat · AI 学习助手</a>
-  </div>
-  <div class="absolute right-0">
+
+<header>
+  <div class="fb items-center">
+    <Logo />
+    <Themetoggle />
     <InstallApp client:load />
-    <div class="ml-2 inline-block">
-      <slot />
-    </div>
   </div>
+  <div class="fi mt-2">
+    <span class="gpt-title">StudyChat</span>
+    <span class="gpt-subtitle">AI 学习助手</span>
+  </div>
+  <p mt-1 op-60>面向大学生的 AI 学习助手 · 基于 OpenAI API（{model}）</p>
 </header>
 
 <style>
-  header {
-    position: relative;
-  }
-
   :global(.app-install-button) {
     border: 1px solid #777;
     border-radius: 9999px;
     padding: 0.45rem 0.85rem;
+    margin-left: 0.75rem;
     background: transparent;
     color: inherit;
     font: inherit;
