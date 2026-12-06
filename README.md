@@ -15,7 +15,7 @@
 
 ## 技术栈
 
-- [Astro](https://astro.new) + [SolidJS](https://www.solidjs.com) + TypeScript
+- [Astro](https://astro.build) + [SolidJS](https://www.solidjs.com) + TypeScript
 - [UnoCSS](https://unocss.dev) 原子化样式
 - OpenAI Chat Completions API（流式 SSE 转发）
 
@@ -55,4 +55,4 @@ pnpm build    # 构建生产版本
 
 ## License
 
-MIT License。原项目版权归原作者所有，详见 [LICENSE](./LICENSE)。
+MIT License。原项目版权归原作者所有，详见 `./LICENSE`。
