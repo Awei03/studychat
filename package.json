@@ -28,7 +28,7 @@
     "markdown-it": "^13.0.1",
     "markdown-it-highlightjs": "^4.0.1",
     "markdown-it-katex": "^2.0.3",
-    "solid-js": "1.7.6",
+    "solid-js": "^1.9.0",
     "solidjs-use": "^2.1.0",
     "undici": "^5.22.1"
   },
@@ -40,11 +40,17 @@
     "@vite-pwa/astro": "^0.1.1",
     "eslint-plugin-astro": "^0.27.1",
     "punycode": "^2.3.0",
-    "unocss": "^0.50.8"
+    "unocss": "^0.50.8",
+    "typescript": "~5.4.0",
+    "@iconify-json/ph": "^1.1.0"
   },
   "pnpm": {
     "overrides": {
-      "solid-js": "^1.8.0"
+      "solid-js": "^1.9.0"
     }
+  },
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=18"
   }
 }

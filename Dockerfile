@@ -1,17 +1,18 @@
-FROM node:alpine as builder
+FROM node:20-alpine AS builder
 WORKDIR /usr/src
-RUN npm install -g pnpm
+RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile
 COPY . .
-RUN pnpm install
 RUN pnpm run build
 
-FROM node:alpine
+FROM node:20-alpine
 WORKDIR /usr/src
-RUN npm install -g pnpm
+RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install --frozen-lockfile --prod
 COPY --from=builder /usr/src/dist ./dist
 COPY --from=builder /usr/src/hack ./
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install
 ENV HOST=0.0.0.0 PORT=3000 NODE_ENV=production
 EXPOSE $PORT
 CMD ["/bin/sh", "docker-entrypoint.sh"]

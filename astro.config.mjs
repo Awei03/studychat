@@ -25,9 +25,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'inline',
       manifest: {
-        name: 'ChatGPT-API Demo',
-        short_name: 'ChatGPT Demo',
-        description: 'A demo repo based on OpenAI API',
+        name: 'StudyChat',
+        short_name: 'StudyChat',
+        description: 'StudyChat - AI 学习助手',
         theme_color: '#212129',
         background_color: '#ffffff',
         icons: [
@@ -54,7 +54,7 @@ export default defineConfig({
         periodicSyncForUpdates: 20,
       },
       devOptions: {
-        enabled: true,
+        enabled: false,
       },
     }),
   ],
